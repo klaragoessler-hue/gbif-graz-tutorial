@@ -101,7 +101,7 @@ https://www.openstreetmap.org/copyright. Retrieved with OSMnx via the Nominatim 
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <this-repo-url>
+git clone <https://github.com/klaragoessler-hue/gbif-graz-tutorial.git>
 cd gbif-graz-tutorial
 uv sync
 uv run marimo edit notebook.py
@@ -113,10 +113,10 @@ downloads the 2024 animal records again (about 24,000 records, roughly 2 minutes
 
 ## Files
 
-`notebook.py` --> marimo notebook with the tutorial 
+`ExploringScript.py` --> marimo notebook with the code
 `data/` --> cached GBIF download (created on first run) 
 `pyproject.toml`, `uv.lock` -->  environment 
 
 ## AI use
 
-*TODO: describe how you used AI (course requirement).*
+AI was used in accordance with the guidelines outlined in the AGENT.md file and the instructions provided during the course. It was mainly used to identify and correct errors in the code, revise existing code, and improve its functionality and readability.
