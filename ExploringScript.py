@@ -345,19 +345,5 @@ def _(sightings):
     return
 
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Conclusion
-
-    *TODO: In your own words, 3 points:*
-
-    1. What is inside the data?
-    2. What can it be used for?
-    3. What should you watch out for?
-    """)
-    return
-
-
 if __name__ == "__main__":
     app.run()
