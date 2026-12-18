@@ -7,9 +7,9 @@ This is an exploration of animal sightings from the
 2. Which species are reported most often, and why?
 3. When do people observe?
 4. Where do people observe?
-5. How precise are the coordinates?
 
-🎥 Video: *TODO: link*
+
+
 
 ## Data
 
@@ -49,10 +49,6 @@ This is an exploration of animal sightings from the
   300 m buffers around the Botanical Garden and a residential area in Liebenau
   (reprojected to EPSG:31256), counted with a spatial join (`gpd.sjoin`)
 
-**5. Coordinate precision**
-- Precision of the recoreded pointssights
-- Data: animal records 2024 (cached)
-- Code: missing values, records less precise than 300 m, histogram of `coordinateUncertaintyInMeters`
 
 
 ## Python packages
