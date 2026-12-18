@@ -29,7 +29,6 @@ def _(mo):
     2. Which species are reported most often, and why?
     3. When do people observe?
     4. Where do people observe?
-    5. How precise are the coordinates?
     """)
     return
 
@@ -38,10 +37,6 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## 0. Setup: study area and helper functions
-
-    We use the [GBIF Occurrence Search API](https://techdocs.gbif.org/en/openapi/v1/occurrence).
-    No account is needed. With **facets**, GBIF counts for us,
-    so we don't have to download every single record.
     """)
     return
 
@@ -135,8 +130,8 @@ def _(ANIMALIA, gbif_facet):
 def _(gbif_name, top_species):
     # add the scientific name for each species number - list of key with count and their name
     names = []                                   # empty list
-    for k in top_species["speciesKey"]:          # for each number ...
-        names.append(gbif_name("species", k))    # ... ask GBIF for the name and add it
+    for k in top_species["speciesKey"]:          # for each number
+        names.append(gbif_name("species", k))    # ask GBIF for the name and add it
     top_species["name"] = names                  # save the list as a new column
     top_species
     return
@@ -314,33 +309,6 @@ def _(graz, places_m, sightings_m):
 
     _ax.set_title("300 m Buffer around Botanical Gardens and Liebenau")
     _ax.set_axis_off()
-    _ax
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## 5. How precise are the coordinates?
-    """)
-    return
-
-
-@app.cell
-def _(sightings):
-    #precision of each record in metres (column of the downloaded data)
-    uncertainty = sightings["coordinateUncertaintyInMeters"]
-
-    #how many records have no value?
-    print("missing:", uncertainty.isna().sum())
-
-    #how many records are less precise than 300 m?
-    print("> 300 m:", (uncertainty > 300).sum())
-
-    #histogram with a logarithmic x-axis
-    _ax = uncertainty.plot.hist(bins=[1, 10, 100, 1000, 10000, 100000], logx=True)
-    _ax.set_xlabel("coordinate uncertainty (m)")
-    _ax.set_title("How precise are the coordinates?")
     _ax
     return
 
